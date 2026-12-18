@@ -1,0 +1,17 @@
+<h2 class="sec-title">{{ lbl.success }}</h2>
+{% for sg in analysis.success_guidance %}
+<div class="card">
+  <strong>{{ sg.category_title }}</strong> ({{ sg.priority_level }})<br/>
+  <div><em>Practical:</em> {{ sg.practical_actions | join('; ') }}</div>
+  <div><em>Traditional:</em> {{ sg.traditional_practices | join('; ') }}</div>
+</div>
+{% endfor %}
+<h3>{{ lbl.action_plan }}</h3>
+<table>
+  <thead><tr><th>Horizon</th><th>Practical Steps</th><th>Traditional Observance</th></tr></thead>
+  <tbody>
+  {% for ap in analysis.practical_action_plan %}
+    <tr><td>{{ ap.horizon_label }}</td><td>{{ ap.practical_steps | join('; ') }}</td><td>{{ ap.traditional_observance }}</td></tr>
+  {% endfor %}
+  </tbody>
+</table>

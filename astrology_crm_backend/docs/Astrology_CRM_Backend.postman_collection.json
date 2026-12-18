@@ -1,0 +1,112 @@
+{
+  "info": {
+    "name": "Astrology CRM Backend API v1",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json",
+    "description": "Internal AI Astrology CRM & Multi-System Consultation Backend (TELECALLER & ASTROLOGER roles only)."
+  },
+  "variable": [
+    {"key": "baseUrl", "value": "http://localhost:8000/api/v1"},
+    {"key": "token", "value": ""},
+    {"key": "customerId", "value": ""},
+    {"key": "caseId", "value": ""}
+  ],
+  "auth": {
+    "type": "bearer",
+    "bearer": [{"key": "token", "value": "{{token}}", "type": "string"}]
+  },
+  "item": [
+    {
+      "name": "Auth & System",
+      "item": [
+        {"name": "Health", "request": {"method": "GET", "url": "{{baseUrl}}/health"}},
+        {"name": "Ready", "request": {"method": "GET", "url": "{{baseUrl}}/ready"}},
+        {
+          "name": "Login",
+          "request": {
+            "method": "POST",
+            "header": [{"key": "Content-Type", "value": "application/json"}],
+            "url": "{{baseUrl}}/auth/login",
+            "body": {"mode": "raw", "raw": "{\n  \"email\": \"astrologer@astrocrm.local\",\n  \"password\": \"StrongPassword123!\"\n}"}
+          }
+        },
+        {"name": "Me", "request": {"method": "GET", "url": "{{baseUrl}}/auth/me"}}
+      ]
+    },
+    {
+      "name": "Locations & Timezone",
+      "item": [
+        {"name": "Search Location", "request": {"method": "GET", "url": "{{baseUrl}}/locations/search?q=Indore"}},
+        {
+          "name": "Resolve Location",
+          "request": {
+            "method": "POST",
+            "header": [{"key": "Content-Type", "value": "application/json"}],
+            "url": "{{baseUrl}}/locations/resolve",
+            "body": {"mode": "raw", "raw": "{\"place\": \"Indore, Madhya Pradesh, India\"}"}
+          }
+        },
+        {
+          "name": "Historical Timezone",
+          "request": {
+            "method": "POST",
+            "header": [{"key": "Content-Type", "value": "application/json"}],
+            "url": "{{baseUrl}}/locations/timezone",
+            "body": {"mode": "raw", "raw": "{\"date_of_birth\": \"1998-08-15\", \"birth_time\": \"10:30:00\", \"birth_time_accuracy\": \"exact\", \"latitude\": 22.7196, \"longitude\": 75.8577}"}
+          }
+        }
+      ]
+    },
+    {
+      "name": "Customers & Cases",
+      "item": [
+        {
+          "name": "Create Customer",
+          "request": {
+            "method": "POST",
+            "header": [{"key": "Content-Type", "value": "application/json"}],
+            "url": "{{baseUrl}}/customers",
+            "body": {"mode": "raw", "raw": "{\n  \"full_name\": \"Rahul Sharma\",\n  \"mobile_number\": \"+919876543210\",\n  \"date_of_birth\": \"1998-08-15\",\n  \"birth_time\": \"10:30:00\",\n  \"birth_time_accuracy\": \"exact\",\n  \"birth_place\": \"Indore, Madhya Pradesh, India\",\n  \"latitude\": 22.7196,\n  \"longitude\": 75.8577,\n  \"iana_timezone\": \"Asia/Kolkata\",\n  \"preferred_language\": \"hinglish\"\n}"}
+          }
+        },
+        {
+          "name": "Create Case",
+          "request": {
+            "method": "POST",
+            "header": [{"key": "Content-Type", "value": "application/json"}],
+            "url": "{{baseUrl}}/cases",
+            "body": {"mode": "raw", "raw": "{\"customer_id\": \"{{customerId}}\", \"problem_summary\": \"Career & marriage timing\"}"}
+          }
+        }
+      ]
+    },
+    {
+      "name": "Case Analysis, AI, Remedies & Reports",
+      "item": [
+        {"name": "Generate Kundli", "request": {"method": "POST", "url": "{{baseUrl}}/cases/{{caseId}}/generate-kundli"}},
+        {"name": "Generate All Astrology", "request": {"method": "POST", "url": "{{baseUrl}}/cases/{{caseId}}/generate-all-astrology"}},
+        {
+          "name": "AI Ask",
+          "request": {
+            "method": "POST",
+            "header": [{"key": "Content-Type", "value": "application/json"}],
+            "url": "{{baseUrl}}/cases/{{caseId}}/ai/ask",
+            "body": {"mode": "raw", "raw": "{\"question\": \"Customer ki job mein problem kyu aa rahi hai aur kya upay karna chahiye?\", \"language\": \"hinglish\", \"analysis_mode\": \"all_applicable\"}"}
+          }
+        },
+        {"name": "Generate Remedies", "request": {"method": "POST", "url": "{{baseUrl}}/cases/{{caseId}}/generate-remedies"}},
+        {"name": "Approve Consultation", "request": {"method": "POST", "url": "{{baseUrl}}/cases/{{caseId}}/approve"}},
+        {"name": "Generate PDF Report", "request": {"method": "POST", "url": "{{baseUrl}}/cases/{{caseId}}/generate-report"}},
+        {"name": "Get Approved Report", "request": {"method": "GET", "url": "{{baseUrl}}/cases/{{caseId}}/report"}}
+      ]
+    },
+    {
+      "name": "Operational & Knowledge",
+      "item": [
+        {"name": "Providers Health", "request": {"method": "GET", "url": "{{baseUrl}}/integrations/providers"}},
+        {"name": "Capabilities Matrix", "request": {"method": "GET", "url": "{{baseUrl}}/integrations/capabilities"}},
+        {"name": "Integration Usage", "request": {"method": "GET", "url": "{{baseUrl}}/integrations/usage"}},
+        {"name": "Knowledge Sources", "request": {"method": "GET", "url": "{{baseUrl}}/knowledge/sources"}}
+      ]
+    }
+  ]
+}

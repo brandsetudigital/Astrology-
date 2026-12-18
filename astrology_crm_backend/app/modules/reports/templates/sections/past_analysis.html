@@ -1,0 +1,8 @@
+<h2 class="sec-title">{{ lbl.past }}</h2>
+{% for p in analysis.past_analysis %}
+<div class="card">
+  <strong>{{ p.lord_or_cycle }}</strong> ({{ p.start_date or '' }} – {{ p.end_date or '' }})<br/>
+  {{ p.traditional_interpretation }}
+  {% if p.customer_reported_event %}<br/><em>Customer Event: {{ p.customer_reported_event }}</em>{% endif %}
+</div>
+{% endfor %}

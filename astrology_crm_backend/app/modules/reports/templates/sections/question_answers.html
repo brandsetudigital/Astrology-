@@ -1,0 +1,7 @@
+<h2 class="sec-title">{{ lbl.questions_ans }}</h2>
+{% for qa in analysis.question_answers %}
+<div class="card">
+  <strong>Q{{ loop.index }}: {{ qa.original_question }}</strong><br/>
+  <p>{{ qa.combined_interpretation }}</p>
+</div>
+{% endfor %}

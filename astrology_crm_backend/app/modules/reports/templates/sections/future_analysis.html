@@ -1,0 +1,12 @@
+<h2 class="sec-title">{{ lbl.future }}</h2>
+{% for h_key, items in analysis.future_analysis.items() %}
+  {% for item in items %}
+  <div class="card">
+    <strong>{{ item.horizon_label }}</strong> ({{ item.start_date }} – {{ item.end_date }})<br/>
+    <div><em>Opportunities:</em> {{ item.traditional_opportunities | join('; ') }}</div>
+    <div><em>Challenges:</em> {{ item.traditional_challenges | join('; ') }}</div>
+    <div><em>Guidance:</em> {{ item.practical_guidance | join('; ') }}</div>
+    <div><small>{{ item.limitations }}</small></div>
+  </div>
+  {% endfor %}
+{% endfor %}

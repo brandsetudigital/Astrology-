@@ -1,0 +1,35 @@
+# Python / FastAPI backend
+__pycache__/
+*.py[cod]
+*$py.class
+*.egg-info/
+.venv/
+venv/
+.pytest_cache/
+.ruff_cache/
+htmlcov/
+.coverage
+
+# Environment & local secrets
+.env
+.env.*
+!.env.example
+
+# Databases, private storage & generated test/runtime files
+*.db
+*.db-shm
+*.db-wal
+*.sqlite
+*.sqlite3
+astrology_crm_backend/uploads/
+output/
+
+# Node / React / Vite frontend
+node_modules/
+astrology_crm_frontend/dist/
+.vite/
+*.local
+
+# OS & editor artifacts
+.DS_Store
+Thumbs.db

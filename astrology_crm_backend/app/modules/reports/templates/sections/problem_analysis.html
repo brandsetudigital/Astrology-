@@ -1,0 +1,8 @@
+<h2 class="sec-title">{{ lbl.problems }}</h2>
+{% for pr in analysis.problem_analyses %}
+<div class="card">
+  <strong>[{{ pr.problem_category }}] {{ pr.problem_title }}</strong><br/>
+  <p>{{ pr.traditional_interpretation }}</p>
+  {% if pr.medical_disclaimer %}<p><em>{{ pr.medical_disclaimer }}</em></p>{% endif %}
+</div>
+{% endfor %}

@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="{{ lang }}">
+<head>
+  <meta charset="utf-8"/>
+  <title>{{ lbl.basic_title }}</title>
+  <style>{{ css_text }}</style>
+</head>
+<body>
+  <div class="cover-page">
+    <div class="cover-banner">
+      <h1>{{ lbl.brand_name }}</h1>
+      <p>{{ lbl.basic_title }}</p>
+    </div>
+    <p><strong>{{ lbl.customer_name }}:</strong> {{ customer.full_name }}</p>
+    <p><strong>{{ lbl.dob }}:</strong> {{ customer.date_of_birth }} | <strong>{{ lbl.time }}:</strong> {{ customer.birth_time or 'Unknown' }} ({{ customer.birth_time_accuracy.value }})</p>
+    <p><strong>{{ lbl.place }}:</strong> {{ customer.birth_place or 'N/A' }} ({{ customer.iana_timezone or 'UTC' }})</p>
+    <p><strong>{{ lbl.report_id }}:</strong> {{ report_number }} | <strong>Astrologer:</strong> {{ astrologer_name }}</p>
+    <p><strong>Status:</strong> {{ status_label }}</p>
+  </div>
+
+  <h2 class="sec-title">{{ lbl.kundli_charts }}</h2>
+  <div class="chart-grid">
+    <div class="chart-card"><h4>D1 North Indian</h4>{{ analysis.birth_chart.charts_svg.D1.north_indian_svg | safe }}</div>
+    <div class="chart-card"><h4>D1 South Indian</h4>{{ analysis.birth_chart.charts_svg.D1.south_indian_svg | safe }}</div>
+    <div class="chart-card"><h4>D1 East Indian</h4>{{ analysis.birth_chart.charts_svg.D1.east_indian_svg | safe }}</div>
+    <div class="chart-card"><h4>Western Circular</h4>{{ analysis.birth_chart.charts_svg.D1.western_circular_svg | safe }}</div>
+    {% if analysis.birth_chart.charts_svg.D9 %}
+    <div class="chart-card"><h4>D9 Navamsa</h4>{{ analysis.birth_chart.charts_svg.D9.north_indian_svg | safe }}</div>
+    {% endif %}
+  </div>
+
+  <h2 class="sec-title">{{ lbl.planets }}</h2>
+  <table>
+    <thead><tr><th>Graha</th><th>Rashi</th><th>Degree</th><th>Nakshatra</th><th>House</th><th>Dignity</th></tr></thead>
+    <tbody>
+      {% for p in analysis.planetary_positions %}
+      <tr><td>{{ p.planet }}</td><td>{{ p.rashi_name }}</td><td>{{ p.degree_in_rashi }}°</td><td>{{ p.nakshatra_name }} ({{ p.pada }})</td><td>{{ p.house or '-' }}</td><td>{{ p.dignity or '-' }}</td></tr>
+      {% endfor %}
+    </tbody>
+  </table>
+
+  <h2 class="sec-title">{{ lbl.yogas }}</h2>
+  {% for y in analysis.detected_yogas %}<div class="card"><strong>{{ y.name }}</strong>: {{ y.traditional_interpretation }}</div>{% endfor %}
+  {% for d in analysis.detected_doshas %}<div class="card"><strong>{{ d.name }}</strong>: {{ d.traditional_interpretation }}</div>{% endfor %}
+
+  <div class="footer-note">{{ lbl.disclaimer }}</div>
+</body>
+</html>

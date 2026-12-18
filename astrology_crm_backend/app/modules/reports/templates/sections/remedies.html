@@ -1,0 +1,13 @@
+<h2 class="sec-title">{{ lbl.remedies }}</h2>
+{% for rem in remedies %}
+<div class="card">
+  <strong>{{ loop.index }}. {{ rem.remedy_name }}</strong> [{{ rem.remedy_type }} | {{ rem.related_planet_or_rule }}]<br/>
+  <div><em>Purpose:</em> {{ rem.traditional_purpose }}</div>
+  {% if rem.mantra_text %}<div><em>Mantra:</em> {{ rem.mantra_text }} ({{ rem.repetition_count or '' }})</div>{% endif %}
+  <div><em>Instructions:</em> {{ rem.instructions }}</div>
+  <div><em>Schedule:</em> {{ rem.day_and_time or '' }} | {{ rem.duration or '' }} | Cost: {{ rem.estimated_cost or 'Low/Free' }}</div>
+  <div><em>Precautions:</em> {{ rem.precautions }}</div>
+  {% if rem.alternative_remedy %}<div><em>Alternative:</em> {{ rem.alternative_remedy }}</div>{% endif %}
+  <div><small>Source: {{ rem.source_reference }}</small></div>
+</div>
+{% endfor %}

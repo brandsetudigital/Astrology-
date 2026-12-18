@@ -1,0 +1,127 @@
+@page {
+  size: A4 portrait;
+  margin: 18mm 14mm 18mm 14mm;
+  @top-center {
+    content: "Sampoorna Jeevan Vishleshan | Confidential Consultation Report";
+    font-size: 8pt;
+    color: #0f294a;
+    border-bottom: 0.7pt solid #b8860b;
+    padding-bottom: 3pt;
+  }
+  @bottom-right {
+    content: "Page " counter(page) " of " counter(pages);
+    font-size: 8pt;
+    color: #0f294a;
+  }
+}
+
+body {
+  font-family: "Nirmala UI", "Noto Sans Devanagari", "DejaVu Sans", Arial, sans-serif;
+  background-color: #fffdf7;
+  color: #1e293b;
+  font-size: 10pt;
+  line-height: 1.5;
+  margin: 0;
+}
+
+.cover-page {
+  border: 3px solid #0f294a;
+  outline: 1.5px solid #b8860b;
+  outline-offset: -8px;
+  padding: 28px;
+  min-height: 245mm;
+  background: #fffdf7;
+  page-break-after: always;
+}
+
+.cover-banner {
+  background: #0f294a;
+  color: #f8e7b0;
+  padding: 18px 20px;
+  border-bottom: 3px solid #b8860b;
+  text-align: center;
+}
+
+.cover-banner h1 {
+  margin: 0;
+  font-size: 20pt;
+  color: #f8e7b0;
+}
+
+.section {
+  page-break-inside: avoid;
+  margin-bottom: 14px;
+}
+
+h2.sec-title {
+  background: #0f294a;
+  color: #fef3c7;
+  padding: 6px 10px;
+  font-size: 12pt;
+  border-left: 5px solid #b8860b;
+  margin: 14px 0 8px 0;
+}
+
+table {
+  width: 100%;
+  border-collapse: collapse;
+  margin: 8px 0;
+  font-size: 9pt;
+}
+
+th, td {
+  border: 1px solid #cbd5e1;
+  padding: 5px 7px;
+  text-align: left;
+  vertical-align: top;
+}
+
+th {
+  background: #0f294a;
+  color: #fef3c7;
+}
+
+tr:nth-child(even) td {
+  background: #faf6eb;
+}
+
+.chart-grid {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+  justify-content: space-between;
+}
+
+.chart-card {
+  border: 1px solid #b8860b;
+  background: #ffffff;
+  padding: 8px;
+  width: 47%;
+  text-align: center;
+  page-break-inside: avoid;
+}
+
+.card {
+  border: 1px solid #d6b669;
+  border-left: 4px solid #0f294a;
+  background: #fefcf6;
+  padding: 10px 12px;
+  margin: 8px 0;
+  page-break-inside: avoid;
+}
+
+.badge-draft {
+  color: #991b1b;
+  font-weight: bold;
+  border: 1px solid #991b1b;
+  padding: 2px 6px;
+}
+
+.footer-note {
+  margin-top: 14px;
+  padding: 8px;
+  background: #f1f5f9;
+  border-top: 1px solid #b8860b;
+  font-size: 8.5pt;
+  color: #475569;
+}

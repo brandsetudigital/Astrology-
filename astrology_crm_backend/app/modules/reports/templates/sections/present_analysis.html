@@ -1,0 +1,9 @@
+<h2 class="sec-title">{{ lbl.present }}</h2>
+<div class="card">
+  <p>{{ analysis.present_analysis.summary }}</p>
+  <ul>
+    {% for theme in analysis.present_analysis.traditional_themes %}
+    <li>{{ theme }}</li>
+    {% endfor %}
+  </ul>
+</div>
